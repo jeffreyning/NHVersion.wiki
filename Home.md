@@ -1,9 +1,9 @@
 NHVersion类库
-
+nhversion-1.1.jar为支持spring的版本
 接口需要分版本同时提出给使用方。如果每个接口都重新改类名将造成大量重复代码。
 使用NHVersion类库可以解决代码重复问题，同时在没有完全一致的版本映射时，还可以根据提供的版本号找到最近似的版本进行调用。
 NHVersion类库的开源代码请访问https://github.com/jeffreyning/NHVersion
-下载jar请访问nhversion-1.0.jar
+下载jar（不支持spring）请访问nhversion-1.0.jar；（支持spring）请访问nhversion-1.1.jar
 
 在没有NHVersion类库的情况下，一般会用ifelse处理多版本判断，例如以下的代码
 名为Calcu的接口通过ifelse判断v1_0_1 v_1_0_5 v1_1_0这3个版本如果需要增加新的版本，
@@ -33,6 +33,7 @@ NHVersion类库将处理逻辑抽象成handler，通过map维护handler与versio
 
 每个不同版本需要编写handler
 @ControllerMappingAnno(controllerName="NHVersionController",funcName="calcu",funcVer="v1_0_0")
+支持按照springbeanid加载cmd对象@ControllerMappingAnno(controllerName="NHVersionController",funcName="calcu",funcVer="v1_0_0" beanId="cmd1")
 注解的作用是配置handler与version的映射关系。如NHVersionController接口类，calcu方法对应，v1_0_0版本的handler对象CalcuCmd1
 package com.jeffreyning.nhversion.demo.controller.cmd;
 import java.util.HashMap;
@@ -40,7 +41,8 @@ import java.util.Map;
 
 import com.jeffreyning.nhversion.common.version.cmd.IControllerCommand;
 import com.jeffreyning.nhversion.common.version.mapping.ControllerMappingAnno;
-
+//@Component("cmd1")
+//@ControllerMappingAnno(controllerName="NHVersionController",funcName="calcu",funcVer="v1_0_0" beanId="cmd1")
 @ControllerMappingAnno(controllerName="NHVersionController",funcName="calcu",funcVer="v1_0_0")
 public class CalcuCmd1 extends IControllerCommand{
 
@@ -89,3 +91,5 @@ public class Demo {
 	}
 
 }
+
+如果需要加载spring中的cmd对象，需要配置在spring配置文件中添加<bean class="com.jeffreyning.nhversion.common.version.util.NHBeanUtil"></bean>
